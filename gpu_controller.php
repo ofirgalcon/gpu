@@ -36,12 +36,7 @@ class Gpu_controller extends Module_controller
      {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
-            return;
-        }
-
-        $gpu = new Gpu_model;
+$gpu = new Gpu_model;
         $obj->view('json', array('msg' => $gpu->get_gpu_models()));
      }
 
@@ -138,12 +133,7 @@ class Gpu_controller extends Module_controller
 
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $queryobj = new Gpu_model;
+$queryobj = new Gpu_model;
         $gpu_tab = array();
         foreach($queryobj->retrieve_records($serial_number) as $gpuEntry){
             $gpu_tab[] = $gpuEntry->rs;
