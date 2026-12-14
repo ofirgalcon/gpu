@@ -20,11 +20,11 @@ table:
     filter: gpu_num_cores_filter
   - column: gpu.hardware_raytracing
     i18n_header: gpu.hardware_raytracing_short
-    formatter: formatGpuYesNo
+    formatter: binaryYesNo
     filter: gpu_hardware_raytracing_filter
   - column: gpu.neural_accelerators
     i18n_header: gpu.neural_accelerators
-    formatter: formatGpuYesNo
+    formatter: binaryYesNo
     filter: gpu_neural_accelerators_filter
   - column: gpu.neural_engine_cores
     i18n_header: gpu.neural_engine_cores_short

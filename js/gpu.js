@@ -1,13 +1,3 @@
-var formatGpuYesNo = function(colNumber, row){
-    var col = $('td:eq('+colNumber+')', row),
-        val = col.text();
-    if (val === '1') {
-        col.empty().append($('<span>').addClass('label label-success').text(i18n.t('yes')));
-    } else if (val === '0') {
-        col.empty().append($('<span>').addClass('label label-default').text(i18n.t('no')));
-    }
-}
-
 var formatGpuCores = function(colNumber, row){
     var col = $('td:eq('+colNumber+')', row),
         val = col.text();
