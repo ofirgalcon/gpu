@@ -11,6 +11,8 @@ import plistlib
 import sys
 
 
+sys.path.insert(0, '/usr/local/munkireport')
+
 from munkilib import FoundationPlist
 
 def get_gpu_info():
