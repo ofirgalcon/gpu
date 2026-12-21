@@ -36,7 +36,13 @@ class Gpu_controller extends Module_controller
      {
         $obj = new View();
 
-$gpu = new Gpu_model;
+
+        if (! $this->authorized()) {
+            $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
+            return;
+        }
+
+        $gpu = new Gpu_model;
         $obj->view('json', array('msg' => $gpu->get_gpu_models()));
      }
 
@@ -48,9 +54,7 @@ $gpu = new Gpu_model;
 	public function get_list($column = '')
 	{
 		$column = preg_replace("/[^A-Za-z0-9_]+/", '', $column);
-		$allowed = array('vendor', 'num_cores', 'metal_version', 'neural_engine_cores', 'model', 'metal_family');
-
-		if (! $this->authorized() || $column === '' || ! in_array($column, $allowed, true)) {
+		if ($column === '') {
 			jsonView(array());
 			return;
 		}
@@ -96,9 +100,7 @@ $gpu = new Gpu_model;
 	public function get_button_widget($column = '')
 	{
 		$column = preg_replace("/[^a-z0-9_]/", '', strtolower($column));
-		$allowed = array('hardware_raytracing', 'neural_accelerators');
-
-		if (! $this->authorized() || $column === '' || ! in_array($column, $allowed, true)) {
+		if ($column === '') {
 			jsonView(array());
 			return;
 		}
@@ -133,7 +135,13 @@ $gpu = new Gpu_model;
 
         $obj = new View();
 
-$queryobj = new Gpu_model;
+
+        if (! $this->authorized()) {
+            $obj->view('json', array('msg' => 'Not authorized'));
+            return;
+        }
+
+        $queryobj = new Gpu_model;
         $gpu_tab = array();
         foreach($queryobj->retrieve_records($serial_number) as $gpuEntry){
             $gpu_tab[] = $gpuEntry->rs;
