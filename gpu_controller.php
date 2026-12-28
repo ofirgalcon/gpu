@@ -36,7 +36,6 @@ class Gpu_controller extends Module_controller
      {
         $obj = new View();
 
-
         if (! $this->authorized()) {
             $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
             return;
@@ -60,7 +59,6 @@ class Gpu_controller extends Module_controller
 		}
 
 		$numeric = in_array($column, array('num_cores', 'neural_engine_cores'), true);
-		$filter = get_machine_group_filter('AND');
 		if ($numeric) {
 			// Sort core counts by the core value itself (ascending)
 			$order = ($column === 'num_cores') ? "ORDER BY `$column` DESC" : 'ORDER BY count DESC';
@@ -68,7 +66,7 @@ class Gpu_controller extends Module_controller
 					FROM gpu
 					LEFT JOIN reportdata USING (serial_number)
 					WHERE `$column` IS NOT NULL AND `$column` > 0
-					$filter
+					".get_machine_group_filter('AND')."
 					GROUP BY `$column`
 					$order";
 		} else {
@@ -76,7 +74,7 @@ class Gpu_controller extends Module_controller
 					FROM gpu
 					LEFT JOIN reportdata USING (serial_number)
 					WHERE `$column` IS NOT NULL AND `$column` <> ''
-					$filter
+					".get_machine_group_filter('AND')."
 					GROUP BY `$column`
 					ORDER BY count DESC";
 		}
@@ -105,13 +103,11 @@ class Gpu_controller extends Module_controller
 			return;
 		}
 
-		$filter = get_machine_group_filter('AND');
 		$sql = "SELECT COUNT(CASE WHEN `$column` = 1 THEN 1 END) AS 'yes',
 					COUNT(CASE WHEN `$column` = 0 THEN 1 END) AS 'no'
 					FROM gpu
 					LEFT JOIN reportdata USING (serial_number)
-					WHERE 1=1
-					$filter";
+					".get_machine_group_filter();
 
 		$out = array();
 		$queryobj = new Gpu_model;
@@ -134,7 +130,6 @@ class Gpu_controller extends Module_controller
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
 
         $obj = new View();
-
 
         if (! $this->authorized()) {
             $obj->view('json', array('msg' => 'Not authorized'));

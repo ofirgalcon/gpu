@@ -70,11 +70,9 @@ $(document).on('appReady', function(){
 
                 var $th = $('<th>').text(i18n.t('gpu.' + prop));
                 if (tooltips[prop]) {
-                    $th.append(' ').append($('<i>')
-                        .addClass('fa fa-info-circle text-muted')
-                        .attr('data-toggle', 'tooltip')
+                    $th.attr('data-toggle', 'tooltip')
                         .attr('data-placement', 'top')
-                        .attr('title', i18n.t(tooltips[prop])));
+                        .attr('title', i18n.t(tooltips[prop]));
                 }
                 $tbody.append($('<tr>').append($th).append($td));
             });

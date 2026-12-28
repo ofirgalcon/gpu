@@ -3,6 +3,8 @@ GPU module
 
 Details information on GPUs.
 
+Metal fields are collected with PyObjC (`Metal` framework) and Neural Engine cores with `ioreg`. If either is unavailable the fields are left empty.
+
 Table Schema
 -----
 * model - varchar(255) - model of the GPU
@@ -23,9 +25,3 @@ Table Schema
 * neural_accelerators - int(11) - 1 if the GPU supports the Metal Apple 10 family or later (GPU Neural Accelerators, M5 and later), 0 if not, null if unknown
 * neural_engine_cores - int(11) - Total Apple Neural Engine cores from the IORegistry (Apple GPU row only)
 * max_working_set - bigint - Metal recommended maximum working set size in bytes
-
-Metal fields are collected with PyObjC (`Metal` framework) and Neural Engine cores with `ioreg`. If either is unavailable the fields are left empty.
-
-
-
-
