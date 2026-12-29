@@ -7,7 +7,6 @@ Will return all details about connected GPUs and video cards
 
 import subprocess
 import os
-import plistlib
 import sys
 
 
@@ -24,7 +23,7 @@ def get_gpu_info():
     (output, unused_error) = proc.communicate()
     try:
 
-        plist = plistlib.loads(output)
+        plist = FoundationPlist.readPlistFromString(output)
         # system_profiler xml is an array
         sp_dict = plist[0]
         items = sp_dict['_items']
@@ -166,7 +165,7 @@ def get_neural_engine_cores():
     try:
         proc = subprocess.Popen(cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         (output, unused_error) = proc.communicate()
-        nodes = plistlib.loads(output)
+        nodes = FoundationPlist.readPlistFromString(output)
     except Exception:
         return None
 
@@ -231,8 +230,7 @@ def main():
 
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'gpuinfo.plist')
-    with open(output_plist, 'wb') as fp:
-        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    FoundationPlist.writePlist(result, output_plist)
 
 if __name__ == "__main__":
     main()
